@@ -12,6 +12,31 @@ body {
   @apply bg-ink text-ivory font-body;
 }
 
+@keyframes floatParticle {
+  0% {
+    transform: translateZ(-500px) scale(0.1);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateZ(400px) scale(2);
+    opacity: 0;
+  }
+}
+
+.gold-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: #b8934a;
+  box-shadow: 0 0 8px rgba(184, 147, 74, 0.8),
+    0 0 16px rgba(184, 147, 74, 0.5);
+  animation: floatParticle linear infinite;
+}
+
 /* Signature "appointment ticket" motif: perforated notches on card edges,
    echoing a real salon appointment slip. Used across branch/service cards. */
 .ticket-card {

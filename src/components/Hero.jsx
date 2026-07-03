@@ -1,11 +1,47 @@
+import { useMemo } from "react";
 import { brand, whatsappBookingUrl } from "../data/salonData";
 import { FaWhatsapp } from "react-icons/fa6";
+
 export default function Hero() {
+  const particles = useMemo(
+    () =>
+      Array.from({ length: 25 }, (_, i) => ({
+        id: i,
+        left: `${Math.random() * 100}%`,
+        top: `${Math.random() * 100}%`,
+        size: Math.random() * 6 + 2,
+        blur: Math.random() * 2,
+        duration: Math.random() * 8 + 8,
+        delay: Math.random() * 8,
+      })),
+    []
+  );
+
   return (
     <section
       id="top"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
+      <div 
+        className="absolute inset-0 overflow-hidden pointer-events-none"
+        style={{ perspective: "1000px"}}
+      >
+        {particles.map((p) => (
+          <span
+            key={p.id}
+            className="gold-particle"
+            style={{
+              left: p.left,
+              top: p.top,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              filter: `blur(${p.blur}px)`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+            }}
+          />
+        ))}
+      </div>
       {/* Ambient hair-strand line art, subtle, decorative only */}
       <svg
         className="absolute inset-0 w-full h-full opacity-[0.07]"
