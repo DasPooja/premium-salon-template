@@ -73,7 +73,9 @@ export function Footer() {
           {brand.phoneDisplay} · {brand.location}, Kerala
         </p>
       </div>
-      <p className="flex justify-center items-center text-ivory/60 text-sm">Demo website created for presentation purposes. Images used are placeholders.</p>
+      <p className="flex justify-center items-center text-ivory/60 text-sm mt-2">
+        Demo website created for presentation purposes.
+      </p>
       <div className="max-w-5xl mx-auto mt-6 text-center text-ivory/30 text-xs">
         &copy; {new Date().getFullYear()} {brand.name}. All rights reserved.
       </div>
